@@ -109,6 +109,9 @@ until it can.
 | Problem | What to do |
 |---------|------------|
 | **A `*_final.stale.csv` appeared** | You changed a channel after marking it complete, so its final list was renamed to show it is out of date. Finish the changes and mark the channel complete again to write a new `*_final.csv`. |
-| **The Dataset Manager lists each section twice** | Expected with the lab's file names: the row with 0 sources and status `New (image only)` is the image on its own. Use the other row. |
+| **A section is missing from the Dataset Manager** | Clear **Find** and set **Show** to *All datasets*: the list may be narrowed. |
+| **The Database column says *needs you*** | Select the section: the channel's row says why (an animal the lab database does not have, a folder outside the folders mapped on this computer). Fix it in **Database…**. |
+| **The Database column says *kept here*** | The record is beside the files and was never queued (the database was turned off, or its client was not installed). Press **Queue records**. |
+| **Check subjects and Queue records are grey** | Hover over them: the tooltip says whether the lab database client is not installed or the database is turned off on this computer. |
 | **Status in the Dataset Manager looks out of date** | Press **Scan**. |
 | **I copied a folder and the curation does not show up** | Copy the curation files with the `*_locs.csv` (`*_curation.csv`, `*_curation.journal.csv`, `<section>.curation.json`). Do not copy a folder while Cell Curator has it open. See [Results and output files](https://github.com/dstolz/counting_perineuronal_nets/wiki/Results-and-Output-Files). |
