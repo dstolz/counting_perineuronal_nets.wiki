@@ -12,7 +12,7 @@ score.*
 | Row | Meaning | Needed to complete? |
 |-----|---------|---------------------|
 | **Cells to review** | Cells nobody has decided | Must be 0 |
-| **Audit tiles to judge** | Grey-bordered tiles waiting for `g`, `b` or `u` | Must be 0 |
+| **Audit tiles to judge** | Gray-bordered tiles waiting for `g`, `b` or `u` | Must be 0 |
 | **Flagged for later** | Cells you flagged. Open them (click the row), label each one and press `f` to remove its flag; a label alone does not clear the row | Must be 0 |
 | **Close pairs** | Pairs of kept cells still to resolve ([on the map](https://github.com/dstolz/counting_perineuronal_nets/wiki/Working-on-the-Map#close-pairs-one-cell-found-twice)) | Must be 0 |
 | **Vanished good** | Kept cells whose detection disappeared after detection was run again | No, but look at them |
@@ -32,12 +32,15 @@ the final list carries the score when there is one.
 
 ## Marking a channel complete
 
-Press **Mark source complete** (or Enter on the checklist). Cell Curator then:
+Press **Mark source complete** (or Enter on the checklist; if audit tiles are left, Enter shows them instead). Cell Curator then:
 
 1. writes **`<image>_ECM1_final.csv`**: the final list of kept cells, next to the detector's file;
 2. records the channel as complete, so the [Dataset Manager](https://github.com/dstolz/counting_perineuronal_nets/wiki/Dataset-Manager)
    shows it, and shows the section as `Curated` once every channel is complete;
-3. puts a check mark next to the section in the *Sections* list.
+3. puts a check mark next to the section in the *Sections* list;
+4. keeps a small record of the completed channel in a `.provenance` folder beside the files and, if the lab
+   database is set up on your computer, queues it for the database. Nothing waits on the database: completing
+   works the same when it is off or unreachable.
 
 ![After marking the channel complete](https://github.com/dstolz/counting_perineuronal_nets/wiki/images/curator_complete.png)
 
@@ -49,7 +52,7 @@ all channels and sections.
 
 ## What is in the final list
 
-One row per **kept cell**: a cell labelled Good by a person (by hand, by confirming a page, or on an audit tile),
+One row per **kept cell**: a cell labeled Good by a person (by hand, by confirming a page, or on an audit tile),
 not merged into another cell, and not inside an exclusion region. Uncertain cells are **not** in it.
 
 | Column | Meaning |

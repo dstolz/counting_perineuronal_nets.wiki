@@ -49,6 +49,16 @@ label says how many were found and how many are already done, for example `3 fil
 - To process only some files, Ctrl+click them in the list. With nothing selected, all files are processed.
 - **File filter (regex)** narrows the search. The default `(?i)\.tif$` matches every `.tif`. The tool's own
   `*_resized.tif` files are never listed.
+- **Subject tags** lists only the files of animals that carry given tags in the lab database, so a batch
+  detects one cohort. Type, for example, `cohort:a -qc:fail` and press Enter. Tags separated by spaces must all
+  hold; a leading `-` means "does not have"; `cohort:*` means any tag of that group; a bare word is a bare tag.
+  The animal is the `SUBJ-ID` in the file name. The filter goes by the tags this computer last read, so press
+  **Check subjects** first (it asks the lab database about the animals of the found files; a few seconds). A
+  file whose animal was never checked, is not in the database, or has no `SUBJ-ID` in its name is **not
+  listed** while a filter is set; the green label then adds how many files the filter left out, and its
+  tooltip says why. Leave the box empty to list every file. It is not remembered: the window always opens
+  with every file listed. Without the lab database client (see [Installation](https://github.com/dstolz/counting_perineuronal_nets/wiki/Installation#7-optional-the-lab-database-client)) the box finds nothing, and
+  everything else works as usual.
 
 ### ② Python (first time only)
 
@@ -61,8 +71,8 @@ itself when you start, unless the three Python fields are unchanged since it las
 The page table says, for each page of the TIFF, which model runs on it and how the image is prepared first.
 For the lab's two-page WFA/PV projections:
 
-| Page | Suffix | Detection Model | Rescore Model | LSM | Bg radius | Resize x | Snap | Normalize |
-|-----:|--------|-----------------|---------------|:---:|----------:|---------:|:----:|:---------:|
+| Page | Suffix | Detection Model | Rescore Model | LSM | Bg radius | Resize x (0=auto) | Snap | Normalize |
+|-----:|--------|-----------------|---------------|:---:|----------:|------------------:|:----:|:---------:|
 | 1 | `ECM` | `pnn_v2_fasterrcnn_640` | `pnn_v2_scoring_ordinal_regression` | ☐ | 0 | 0 | ☐ | ☑ |
 | 2 | `PV` | `pv_v2_fasterrcnn_640` | `pv_v2_scoring_ordinal_regression` | ☐ | 0 | 0 | ☐ | ☑ |
 
@@ -77,7 +87,7 @@ What the columns mean:
 | **LSM** | Correct the comb-like stripes of a bidirectional laser-scanning microscope first. **LSM options…** tunes it. |
 | **Bg radius** | Subtract a smooth background (disk radius in pixels) first. `0` = off. |
 | **Resize x** | `0` = work out the factor from the TIFF's calibration (recommended). Type a factor only for an image without calibration. |
-| **Snap** | Move each detection to the centre of its cell afterwards. Off by default; see [below](#snap-to-centre-optional). |
+| **Snap** | Move each detection to the center of its cell afterwards. Off by default; see [below](#snap-to-center-optional). |
 | **Normalize** | Stretch the image's brightness to the range the models were trained on (on by default). |
 
 **Add page** and **Remove page** add and remove rows.
@@ -138,9 +148,9 @@ Next to each image, for each page you ran:
 |------|----------|
 | `<image>_ECM1_locs.csv` | One row per detection: `X`, `Y` (pixels of the original image), `score`, `rescore`, and a few more columns. **Cell Curator reads this file and never changes it.** |
 | `<image>_ECM1_locs_resized.csv` | The same detections in the coordinates of the resized image. Written when the image was resized. |
-| `<image>.celldataset.json` | The manifest: which models and settings produced the results. |
+| `<image>.celldataset.json` | The manifest: which models and settings produced the results (including whether the page was normalized). |
 | `<image>_ECM1_locs.png` | A picture of the detections. Only with **Save annotated PNG**. |
-| `<image>_resized.tif` | The image as the model saw it (resized, before brightness normalisation). Only with **Save final resized image as TIF**. |
+| `<image>_resized.tif` | The image as the model saw it (resized, before brightness normalization). Only with **Save final resized image as TIF**. |
 
 See [Results and output files](https://github.com/dstolz/counting_perineuronal_nets/wiki/Results-and-Output-Files) for the full list.
 
@@ -159,20 +169,20 @@ factor that leaves the image more than 15% away from 0.645 µm/pixel also gets a
 ### Brightness (Normalize)
 
 The models were trained on 8-bit images, and the number of cells they find follows the image brightness when an
-image is on another scale (16-bit, floating-point projections, a dim acquisition). With **Normalize** ticked,
+image is on another scale (16-bit, floating-point projections, a dim acquisition). With **Normalize** checked,
 each page's 1st to 99.9th brightness percentiles are stretched to 0–255 before detection; the `[NORM]` line
 shows the two values used. Only what the models see changes: your image, the saved TIF and the snap input keep
 their original values.
 
-### Snap to centre (optional)
+### Snap to center (optional)
 
-**Snap** moves each detection to the centre of its cell after detection; the original position is kept in
+**Snap** moves each detection to the center of its cell after detection; the original position is kept in
 extra columns (`SNAP_X`, `SNAP_Y`, `SNAP_Shift`, `SNAP_Snapped`). **Snap options…** sets it per page:
 
-- **`oval` preset** (nets): finds the centre of the ring, so the point lands in the dark hole even when the net
+- **`oval` preset** (nets): finds the center of the ring, so the point lands in the dark hole even when the net
   is an open arc.
-- **`round` preset** (PV cells): the brightness-weighted centre of the cell body.
-- **Apply to X/Y**: when ticked, the snapped position replaces `X`/`Y`. Off, it is only recorded.
+- **`round` preset** (PV cells): the brightness-weighted center of the cell body.
+- **Apply to X/Y**: when checked, the snapped position replaces `X`/`Y`. Off, it is only recorded.
 
 Snapping needs the Image Processing Toolbox.
 
@@ -184,5 +194,6 @@ Snap) where each point moved; use it to check new settings on one image.
 
 ---
 
-**Next:** [Curating cells](https://github.com/dstolz/counting_perineuronal_nets/wiki/Curating-Cells) ·
+**Next:** [Curating cells](https://github.com/dstolz/counting_perineuronal_nets/wiki/Curating-Cells), later
+[Analyzing cells](https://github.com/dstolz/counting_perineuronal_nets/wiki/Analyzing-Cells) ·
 Problems: [Troubleshooting](https://github.com/dstolz/counting_perineuronal_nets/wiki/Troubleshooting#detection)

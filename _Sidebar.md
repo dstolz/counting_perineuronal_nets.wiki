@@ -17,6 +17,9 @@
 - [Assist model and audit](https://github.com/dstolz/counting_perineuronal_nets/wiki/Assist-Model-and-Audit)
 - [Improving the models](https://github.com/dstolz/counting_perineuronal_nets/wiki/Improving-the-Models)
 
+**Analyzing**
+- [Analyzing cells](https://github.com/dstolz/counting_perineuronal_nets/wiki/Analyzing-Cells)
+
 **Reference**
 - [Keyboard shortcuts](https://github.com/dstolz/counting_perineuronal_nets/wiki/Keyboard-Shortcuts)
 - [Results and output files](https://github.com/dstolz/counting_perineuronal_nets/wiki/Results-and-Output-Files)

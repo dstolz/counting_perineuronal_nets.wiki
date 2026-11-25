@@ -35,7 +35,7 @@ and channel, the window position and your display settings; **Reopen** on the st
 ![Cell Curator with a page of real WFA detections, regions numbered](https://github.com/dstolz/counting_perineuronal_nets/wiki/images/curator_annotated.png)
 
 **① Top bar.** *Open folder…*; the section list; one button per channel of the section (`ECM1` is WFA on page 1,
-`PV2` is PV on page 2); the display mode; *Brightness* and *Gamma*; *Undo*, *Redo*; *Keys [?]*.
+`PV2` is PV on page 2); the display mode; *Brightness* and *Gamma*; *Even tiles [t]*; *Undo*, *Redo*; *Keys [?]*.
 
 **② Queues.** What there is to review, with counts:
 
@@ -45,7 +45,7 @@ and channel, the window position and your display settings; **Reopen** on the st
 | **Flagged** | Cells you flagged to come back to |
 | **Close pairs** | Kept cells so close together they may be one cell found twice |
 | **Vanished good** | Kept cells whose detection disappeared after detection was run again |
-| **Browse Good / Bad / Uncertain** | Cells you already labelled, to look through again |
+| **Browse Good / Bad / Uncertain** | Cells you already labeled, to look through again |
 | **Sweep for missed cells** (optional) | A tour of the section to add cells the detector missed |
 
 Under the list, *Left by band* says how many cells remain in each part of the Review queue.
@@ -63,8 +63,8 @@ complete. Click one to open it.
 **⑥ What Enter will do.** The line above the tiles names the page (its band of P(Good), its range, the page number)
 and says exactly what Enter will do, for example *"Enter: mark the 85 untouched tiles Good"*.
 
-**⑦ The page of tiles.** Each tile is a crop 44 µm across, centred on one detection. Its border shows its state; the
-legend ⑧ underneath names the colours. *Map view [Tab]* at the top right swaps the tiles for the
+**⑦ The page of tiles.** Each tile is a crop 44 µm across, centered on one detection. Its border shows its state; the
+legend ⑧ underneath names the colors. *Map view [Tab]* at the top right swaps the tiles for the
 [map](https://github.com/dstolz/counting_perineuronal_nets/wiki/Working-on-the-Map).
 
 **⑨ Inspector** (right). The cell under the mouse pointer, enlarged three ways (the channel you are reviewing, the
@@ -74,15 +74,16 @@ and buttons for every action, each with its key. The other tabs: *Map* (a small 
 and *Training* ([Improving the models](https://github.com/dstolz/counting_perineuronal_nets/wiki/Improving-the-Models)).
 
 **⑩ Status bar.** What just happened, or what went wrong. Errors never open a dialog; they appear here. At the right
-end, the [lab database lamp](https://github.com/dstolz/counting_perineuronal_nets/wiki/Troubleshooting#the-database-lamp-is-grey-or-orange).
+end: *Subject…* (what the lab database says about the animal of this section, shown only when you press it, so
+that you decide on cells without seeing the animal's group), *Database…* and the [lab database lamp](https://github.com/dstolz/counting_perineuronal_nets/wiki/Troubleshooting#the-database-lamp-is-gray-or-orange).
 
-Hover over any control to see what it does, its key, and why it is greyed out when it is.
+Hover over any control to see what it does, its key, and why it is grayed out when it is.
 
 ---
 
 ## A section from start to finish
 
-1. **Review pages** until the Review queue is empty: mark the exceptions, press Enter. Decide each grey-bordered
+1. **Review pages** until the Review queue is empty: mark the exceptions, press Enter. Decide each gray-bordered
    audit tile with `g`, `b` or `u`. ([Reviewing pages](https://github.com/dstolz/counting_perineuronal_nets/wiki/Reviewing-Pages))
 2. **Look at the map** (`Tab`): draw exclusion regions over damaged tissue, add cells the detector missed.
    ([Working on the map](https://github.com/dstolz/counting_perineuronal_nets/wiki/Working-on-the-Map))
@@ -113,8 +114,8 @@ audit pages included. A larger window, or smaller tiles (`-`), puts more on a pa
 
 ## If you used the older tools
 
-The first time Cell Curator opens a channel, it imports once what the older *Cell Localization QC* and *Cell
-Neighbor Resolver* saved: QC labels (Good, Bad, Uncertain; *Ignore* and custom categories become a flag with a
+*Cell Localization QC* and *Cell Neighbor Resolver* no longer exist; Cell Curator replaced them. The first time
+Cell Curator opens a channel, it imports once what they saved: QC labels (Good, Bad, Uncertain; *Ignore* and custom categories become a flag with a
 note) and the resolver's merges, moves and added points. The old files are left as they are. After that, use
 only Cell Curator on that channel.
 

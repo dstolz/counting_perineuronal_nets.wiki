@@ -12,13 +12,14 @@ confirms the rest.*
 
 ---
 
-## The three tools
+## The four tools
 
 | Tool | What it does | Open it with |
 |------|--------------|--------------|
 | **[Cell Dataset Manager](https://github.com/dstolz/counting_perineuronal_nets/wiki/Dataset-Manager)** | Your home base. Lists every section in a folder, shows what has been detected and curated, and opens the other two tools on the section you pick. | `CellDatasetManager('D:\HISTOLOGY')` |
 | **[Cell Discovery](https://github.com/dstolz/counting_perineuronal_nets/wiki/Detecting-Cells)** | Runs the detection model on a whole folder of images and writes one list of cell positions per channel. | **Detect cells…** in the Manager, or `CellDiscovery` |
 | **[Cell Curator](https://github.com/dstolz/counting_perineuronal_nets/wiki/Curating-Cells)** | Shows the detections a page of small image tiles at a time so you can correct them, then writes the final list of cells you kept. | **Curate…** in the Manager, or `CellCurator('D:\HISTOLOGY')` |
+| **[Cell Analysis](https://github.com/dstolz/counting_perineuronal_nets/wiki/Analyzing-Cells)** | Measures every cell you kept, finds the brain surface, and plots counts, densities and measurements by section, subject or group. | **Analyze…** in the Manager, or `CellAnalysis('D:\HISTOLOGY')` |
 
 The workflow runs in this order:
 
@@ -30,16 +31,19 @@ The workflow runs in this order:
         │
         ▼
  Cell Curator ────► <image>_ECM1_final.csv, <image>_PV2_final.csv   the cells you kept
+        │
+        ▼
+ Cell Analysis ───► <image>_ECM1_metrics.csv, plots and tables      measurements of every kept cell
 ```
 
-The Dataset Manager sits above both and shows how far each section has got.
+The Dataset Manager sits above all three and shows how far each section has gotten.
 
 ---
 
 ## Where to start
 
 1. **New here?** Set up MATLAB, Python and the models once: **[Installation](https://github.com/dstolz/counting_perineuronal_nets/wiki/Installation)**.
-2. **Want the short version?** **[Quick start](https://github.com/dstolz/counting_perineuronal_nets/wiki/Quick-Start)** goes from a folder of images to final counts in ten steps.
+2. **Want the short version?** **[Quick start](https://github.com/dstolz/counting_perineuronal_nets/wiki/Quick-Start)** goes from a folder of images to final counts and plots in eleven steps.
 3. **Curating already?** Keep **[Keyboard shortcuts](https://github.com/dstolz/counting_perineuronal_nets/wiki/Keyboard-Shortcuts)** open beside you.
 
 ## All pages
@@ -61,9 +65,12 @@ The Dataset Manager sits above both and shows how far each section has got.
 - [Assist model and audit](https://github.com/dstolz/counting_perineuronal_nets/wiki/Assist-Model-and-Audit): how the pages are ordered, what the model does and does not do, the audit report
 - [Improving the models](https://github.com/dstolz/counting_perineuronal_nets/wiki/Improving-the-Models): the Training tab, fine-tuning the scorer on your own labels
 
+**Analyzing the results**
+- [Analyzing cells](https://github.com/dstolz/counting_perineuronal_nets/wiki/Analyzing-Cells): Cell Analysis, measurements, the brain surface, plots by group and the exports
+
 **Reference**
 - [Keyboard shortcuts](https://github.com/dstolz/counting_perineuronal_nets/wiki/Keyboard-Shortcuts)
-- [Results and output files](https://github.com/dstolz/counting_perineuronal_nets/wiki/Results-and-Output-Files): every file the tools write, and which one to analyse
+- [Results and output files](https://github.com/dstolz/counting_perineuronal_nets/wiki/Results-and-Output-Files): every file the tools write, and which one to analyze
 - [Troubleshooting](https://github.com/dstolz/counting_perineuronal_nets/wiki/Troubleshooting)
 
 ---

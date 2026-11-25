@@ -11,7 +11,7 @@ button for its key.
 | **Click** | Make a tile the exception (opposite of the page's proposal) |
 | **Right-click** | Uncertain |
 | **Enter** | Confirm the page: every untouched tile gets the proposed label |
-| **`g` `b` `u`** | Good, Bad, Uncertain for the tile under the pointer (needed for grey-bordered audit tiles) |
+| **`g` `b` `u`** | Good, Bad, Uncertain for the tile under the pointer (needed for gray-bordered audit tiles) |
 | **Ctrl+Z** | Undo |
 
 ## Review
@@ -34,10 +34,10 @@ holding the key down can never confirm pages you did not see.
 
 | Key | What it does |
 |-----|--------------|
-| `←` or `PgUp` | Previous page (already reviewed, still editable). Map: previous pair or field |
-| `→` or `PgDn` | Next page without confirming (Flagged, Browse and earlier pages). Map: skip the pair, next field |
+| `PgUp` | Previous page (still editable). Map: previous pair or field |
+| `PgDn` | Next page **without confirming**: the untouched tiles stay in the queue. Map: skip the pair, next field |
+| `←` `→` | Move the cursor one tile left or right (map: previous or next pair or field, else pan) |
 | `↑` `↓` | Move the cursor up or down one row (map: pan) |
-| `Shift+←` `Shift+→` | Move the cursor one tile left or right |
 | `n` | Open the next channel that still has cells to review |
 | `Ctrl+→` | Next channel in the folder (channel, then section) |
 | `Ctrl+←` | Previous channel in the folder |
@@ -53,6 +53,7 @@ holding the key down can never confirm pages you did not see.
 | `[` `]` | Darker, brighter tiles |
 | `;` `'` | Darker, brighter mid-tones (gamma) |
 | `0` | Brightness and gamma back to the default of this channel |
+| `t` | Even tiles on or off: each tile scaled so its cell shows at a typical level, not too bright or too dark |
 | `+` `-` | Larger tiles (fewer per page), smaller tiles (more per page); on the map: zoom in, out |
 
 ## Map
@@ -60,8 +61,8 @@ holding the key down can never confirm pages you did not see.
 | Key | What it does |
 |-----|--------------|
 | `s` | Select tool (click a cell; Shift+click adds; drag pans) |
-| `a` | Add tool (click where a cell was missed) |
-| `m` | Move tool (drag a cell to its place) |
+| `a` | Add tool (click where a cell was missed; Shift+click snaps it to the center of the structure) |
+| `m` | Move tool (drag a cell to its place; hold Shift as you let go to snap it) |
 | `l` | Lasso tool (draw around cells) |
 | `e` | After a lasso: make the area an exclusion region |
 | `j` | Merge: the lassoed cells into one, or the close pair on screen (the higher-scored cell is kept) |
@@ -96,6 +97,6 @@ Keys are ignored while you type in the note field.
 | Drag | Pan (Select and Add tools) |
 | Click | Select a cell; Shift+click adds to the selection; inside an exclusion region: select the region |
 | Double-click | Show the cell in the gallery |
-| Add tool | Click where a cell was missed |
-| Move tool | Drag a cell to its place |
+| Add tool | Click where a cell was missed; Shift+click snaps it to the center |
+| Move tool | Drag a cell to its place; hold Shift as you let go to snap it |
 | Lasso tool | Draw around cells; a bar offers label, exclude and merge |

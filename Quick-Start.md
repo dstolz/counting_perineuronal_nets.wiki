@@ -29,7 +29,7 @@ Select a section and press **Detect cells…**.
 | 1 | `ECM` | `pnn_v2_fasterrcnn_640` | `pnn_v2_scoring_ordinal_regression` |
 | 2 | `PV` | `pv_v2_fasterrcnn_640` | `pv_v2_scoring_ordinal_regression` |
 
-Leave *Resize x* at `0` and *Normalize* ticked. Set **Device** `cuda:0` (or `cpu`) and **Threshold** `0`.
+Leave *Resize x* at `0` and *Normalize* checked. Set **Device** `cuda:0` (or `cpu`) and **Threshold** `0`.
 Cell Discovery remembers all of this. ([Detecting cells](https://github.com/dstolz/counting_perineuronal_nets/wiki/Detecting-Cells))
 
 ![Cell Discovery ready to run](https://github.com/dstolz/counting_perineuronal_nets/wiki/images/discovery_ready.png)
@@ -47,7 +47,7 @@ In the Dataset Manager select a section and press **Curate…**.
 ### 7. Review the pages
 
 On each page, click the few tiles that disagree with the proposal, right-click the ones you cannot decide,
-press `g`/`b`/`u` on grey-bordered audit tiles, then press **Enter**. Repeat until the Review queue is empty.
+press `g`/`b`/`u` on gray-bordered audit tiles, then press **Enter**. Repeat until the Review queue is empty.
 ([Reviewing pages](https://github.com/dstolz/counting_perineuronal_nets/wiki/Reviewing-Pages))
 
 ![A page of tiles with a few exceptions marked](https://github.com/dstolz/counting_perineuronal_nets/wiki/images/curator_review.png)
@@ -66,7 +66,14 @@ source complete**. The channel's
 
 ![The checklist ready to complete](https://github.com/dstolz/counting_perineuronal_nets/wiki/images/curator_finish_ready.png)
 
-### 10. Next channel, then analyse
+### 10. Next channel
 
-Press **`n`** for the next channel with work, until every section is `Curated` in the Dataset Manager. Count
-the rows of each `*_final.csv`. ([Results and output files](https://github.com/dstolz/counting_perineuronal_nets/wiki/Results-and-Output-Files))
+Press **`n`** for the next channel with work, until every section is `Curated` in the Dataset Manager. Each
+completed channel has a `*_final.csv` with one row per cell you kept.
+([Results and output files](https://github.com/dstolz/counting_perineuronal_nets/wiki/Results-and-Output-Files))
+
+### 11. Measure and plot
+
+In the Dataset Manager press **Analyze…**. Cell Analysis measures every kept cell, finds the brain surface,
+and plots counts, densities and measurements by section, subject or group; export the tables from there.
+([Analyzing cells](https://github.com/dstolz/counting_perineuronal_nets/wiki/Analyzing-Cells))

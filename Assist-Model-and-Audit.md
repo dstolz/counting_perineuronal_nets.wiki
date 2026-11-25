@@ -52,7 +52,7 @@ The three lines under *Assist* on the left:
 ## The audit report
 
 Bulk confirmation is fast, but a page of 120 tiles confirmed with one key could hide a few you would have decided
-differently if you had looked at each alone. The [audit tiles](https://github.com/dstolz/counting_perineuronal_nets/wiki/Reviewing-Pages#audit-tiles-grey-border)
+differently if you had looked at each alone. The [audit tiles](https://github.com/dstolz/counting_perineuronal_nets/wiki/Reviewing-Pages#audit-tiles-gray-border)
 measure exactly that, and the audit report turns them into numbers.
 
 Press **Audit report…** (left). The report of the whole folder is built in the background and appears in the

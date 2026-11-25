@@ -1,13 +1,13 @@
 The tiles show cells one by one; the map shows the whole section. Use it to add cells the detector missed, move
-badly centred ones, merge duplicates, and cut out damaged tissue.
+badly centered ones, merge duplicates, and cut out damaged tissue.
 
 Press **`Tab`** (or `v`, or *Map view [Tab]*) to switch between the tiles and the map. Your labels, page and
 zoom stay where they were.
 
 ![The map of a real WFA section during review](https://github.com/dstolz/counting_perineuronal_nets/wiki/images/curator_map.png)
 
-*The map of a WFA section part-way through review: cells still to review are filled blue squares; labelled
-cells are open circles in their label's colour (green Good, orange Bad, yellow Uncertain), so the cell stays
+*The map of a WFA section part-way through review: cells still to review are filled blue squares; labeled
+cells are open circles in their label's color (green Good, orange Bad, yellow Uncertain), so the cell stays
 visible inside the ring. The dashed outline is the reference strip.*
 
 ---
@@ -36,20 +36,21 @@ The tool buttons are on the map's bar:
 | Tool | Key | What it does |
 |------|-----|--------------|
 | **Select** | `s` | Click a cell to select it (Shift+click adds more). Then `g`, `b`, `u`, `f` or `x` act on the selected cells. Click inside an exclusion region to select the region. |
-| **Add** | `a` | Click where the detector missed a cell: a Good cell is added there. A click on an existing cell selects it instead. |
-| **Move** | `m` | Drag a cell to where it belongs. Its tile is cut again at the new place. |
+| **Add** | `a` | Click where the detector missed a cell: a Good cell is added there. **Shift+click** snaps it to its center (below). A click on an existing cell selects it instead. |
+| **Move** | `m` | Drag a cell to where it belongs. Its tile is cut again at the new place. **Hold Shift as you let go** to snap it to its center (below). |
 | **Lasso** | `l` | Draw around cells, then choose what to do with them (below). |
 
 `Esc` goes back to Select from any tool.
 
-**Snap to centre** (tick box on the bar): a cell you add or move lands on the centre of the stained structure
-nearby (the hole of a net, the body of a PV cell). If no structure is found there, the cell goes exactly where
-you clicked and the status bar says so.
+**Snap to center** (hold **Shift**): Shift+click with the Add tool, or hold Shift as you release a cell you are
+moving, and the cell lands on the center of the stained structure nearby (the hole of a net, the body of a PV
+cell). If no structure is found there, the cell goes where you put it and the status bar says so. Without Shift it
+goes exactly where you click or drop it. Press Shift after you start the drag: Shift+press on a cell selects it
+instead of moving it.
 
-![A cell added with the Add tool and Snap to centre](https://github.com/dstolz/counting_perineuronal_nets/wiki/images/curator_add.png)
+![A cell added with the Add tool and snapped](https://github.com/dstolz/counting_perineuronal_nets/wiki/images/curator_add.png)
 
-*A cell added with the Add tool (selected, right of centre). Snap to centre was on but found no stained structure
-at that spot, so the status bar says the cell was placed where clicked. The Inspector shows it as "Added by
+*A cell added with the Add tool (selected, right of center). The snap found no stained structure at that spot, so the status bar says the cell was placed where you put it. The Inspector shows it as "Added by
 hand" with no score yet.*
 
 Cells you add or move have no rescore for their new position. That does not stop you completing the channel;
@@ -106,8 +107,9 @@ what Enter will do: merge them and keep the higher-scored cell.*
 | **Keep both** | `k` | Two cells: the pair is not shown again |
 | **Skip**, **Back** | `→` `←` | Decide later; previous pair |
 
-A merged cell is not labelled Bad: it is simply not counted twice. All close pairs must be resolved before the
-channel can be completed.
+A merged cell is not labeled Bad: it is simply not counted twice. All close pairs must be resolved before the
+channel can be completed. If detection is run again, a new detection right next to a cell you already reviewed
+also appears here, proposed as "merge into the reviewed cell".
 
 ---
 
@@ -138,7 +140,7 @@ exclude, count or limit anything.
 
 ## Choosing the markers
 
-**Markers…** on the map's bar sets the colour and symbol for each state of a cell: to review, Good, Bad,
+**Markers…** on the map's bar sets the color and symbol for each state of a cell: to review, Good, Bad,
 Uncertain, flagged. *Filled* draws a solid marker; off, only the outline, so the cell stays visible. **OK** keeps
 your choice for later sessions, **Cancel** goes back, **Defaults** restores the defaults. The markers change only
 the map, not the tile borders.

@@ -8,8 +8,10 @@ need four things: MATLAB, a copy of this repository, a Python environment, and t
 ## 1. MATLAB
 
 - **MATLAB R2025a** (the version the tools are tested on; recent releases should also work).
-- **Image Processing Toolbox**: resizing and background subtraction before detection, and *Snap to centre*.
+- **Image Processing Toolbox**: resizing and background subtraction before detection, and *Snap to center*.
 - **Statistics and Machine Learning Toolbox**: the assist model that orders the pages in Cell Curator.
+
+Cell Analysis (measuring and plotting the cells you kept) needs no further software.
 
 Check what you have by typing `ver` in the MATLAB Command Window.
 
@@ -94,6 +96,26 @@ Open Cell Discovery (`CellDiscovery`). In its **Python Environment** panel:
 
 Cell Discovery remembers these settings between MATLAB sessions. Cell Curator needs no setting: when it needs
 Python (to score cells you added, and for training) it uses the `countpnn` environment it finds by itself.
+
+## 7. Optional: the lab database client
+
+The tools can record each completed channel in the lab's database (CarasLabDB) and read the tags and variables
+of your animals (for example `cohort:a`). This is **optional**: nothing here depends on it. Without it every tool
+works the same, a record of each completed channel is kept beside its files (a `.provenance` folder), and the
+status bars show *Database: not installed* in gray. You never need to set it up to detect, curate or analyze.
+
+If the lab asks you to use it, set it up once per computer (one login for all lab tools):
+
+1. Clone <https://github.com/dstolz/CarasLabDB> next to the repository (for example `C:\src\CarasLabDB`), or
+   clone it anywhere and set the environment variable `CARASLABDB_DIR` to that folder. The tools find it
+   themselves when MATLAB starts; no `addpath` is needed.
+2. Open **Database…** in the [Dataset Manager](https://github.com/dstolz/counting_perineuronal_nets/wiki/Dataset-Manager)
+   (or Cell Curator) to enter the server and your login, and to map your data drives.
+3. In the Dataset Manager press **Check subjects**: it reads which animals the database has and their tags and
+   variables, and keeps the answer on this computer. Records you made earlier, while the database was off, are
+   sent with **Queue records**.
+
+A client that is too old shows *Database: not installed*, and the lamp's tooltip says so; tags and variables need a recent client. Update it with `git pull` in its folder and restart MATLAB.
 
 ---
 

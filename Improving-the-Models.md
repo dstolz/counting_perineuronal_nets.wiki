@@ -9,7 +9,7 @@ your labels can train, and these buttons:
 
 | Button | What it does |
 |--------|--------------|
-| **Export scorer training set…** | Asks for an **empty** folder and writes the training data for the Stage-2 scorer: crops of the cells you labelled, split into training and validation **by animal**, plus a plain-text summary. The window waits while it writes. |
+| **Export scorer training set…** | Asks for an **empty** folder and writes the training data for the Stage-2 scorer: crops of the cells you labeled, split into training and validation **by animal**, plus a plain-text summary. The window waits while it writes. |
 | **Fine-tune scorer** | Trains the scorer on the last export, starting from the shipped scorer, in its own process; you can keep reviewing. When it succeeds, the new scorer is installed in the repository folder as `<pnn or pv>_curated_<date>_scoring_ordinal_regression`, and *Score edited cells* uses it from then on. |
 | **Export detector training set…** | The same for the Stage-1 detector. Only channels **marked complete and swept for missed cells** are included, and exclusion regions are painted out. |
 | **Copy detector training command** | Puts the command that trains the detector on the last detector export on the clipboard and shows it. Detector training takes hours to days, so you start it yourself in a terminal (in the `countpnn` environment, from the repository folder). |
@@ -23,7 +23,7 @@ The summary box lists what was exported, what was left out and why, and the trai
 
 - **Training data must be complete where it claims to be.** A detector learns that everything you did not mark
   is background. That is why only swept, completed channels go into a detector export. The scorer learns only
-  from the cells you labelled, so it needs no sweep.
+  from the cells you labeled, so it needs no sweep.
 - **You need at least two animals.** Training and validation are split by animal (from `SUBJ-ID-<n>` in the
   names), so a model is always checked on animals it was not trained on. With labels from only one animal the
   export stops and says so.
